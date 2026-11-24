@@ -1,0 +1,2 @@
+# Dependencies are listed in pyproject.toml.
+-e .

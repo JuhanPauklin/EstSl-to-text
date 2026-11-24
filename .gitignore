@@ -42,3 +42,13 @@ htmlcov/
 !.vscode/*.code-snippets
 .history/
 *.vsix
+
+# Notebook checkpoints and generated results
+.ipynb_checkpoints/
+outputs/*
+!outputs/.gitkeep
+# Also exclude raw data if placed at the root
+sentences/
+video/
+
+.ruff_cache/

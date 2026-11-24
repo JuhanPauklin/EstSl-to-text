@@ -1,0 +1,1217 @@
+{
+  "seed": 42,
+  "annotation_sha256": "f1e1e6de4b999f224a1b3d196e28c4fbf61d1e751c093a761ff70fa2a387b007",
+  "method": "normalized text groups, 70/15/15; same as exploration notebook",
+  "clips": [
+    {
+      "id": "studio_2026-05-04_01_s001",
+      "text_group": "lugupeetud reisijad!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_02_s001",
+      "text_group": "ametlik julgestusteadeanne.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_03_s001",
+      "text_group": "palun, ärge jätke oma pagasit järelvalveta.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s001",
+      "text_group": "järelvalveta pagas kõrvaldatakse lennujaama volitatud isikute poolt julgeoleku kaalutlustel.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_04_s002",
+      "text_group": "hea reisija!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s003",
+      "text_group": "palun hoia oma asju alati enda juures, sest muidu võid need maha unustada.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s004",
+      "text_group": "mahajäetud asjad viiakse ära, et meil kõigil oleks turvalisem.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s005",
+      "text_group": "aitäh ja head reisi.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s006",
+      "text_group": "tere hommikust, lugupeetud reisijad!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s007",
+      "text_group": "tere päevast, lugupeetud reisijad!",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_04_s008",
+      "text_group": "tere õhtust, lugupeetud reisijad!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s009",
+      "text_group": "alustame pardaleminekut pariisi lennule nr 456 väravast 7.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_04_s010",
+      "text_group": "palume teil esitada pardakaart ning reisidokument avatuna fotoga lehelt.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s011",
+      "text_group": "pardaleminek toimub bussiga.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s012",
+      "text_group": "soovime teile meeldivat lendu!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s013",
+      "text_group": "tähelepanu reisija eesnimi perekonnanimi, kes te lendate berliini lennuga number 123.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_04_s014",
+      "text_group": "palume teil kiirustada (pöörduda) väravasse nr 4.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s015",
+      "text_group": "teie lend on valmis lahkumiseks.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_04_s016",
+      "text_group": "teie lähtevärav on muutunud. uus värav on nr 8.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_04_s017",
+      "text_group": "teie lend hilineb lennuki tehnilise ülevaatuse tõttu.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_05_s001",
+      "text_group": "teie lend hilineb lennuki vahetuse tõttu.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_05_s002",
+      "text_group": "teie lend hilineb tehnilistel põhjustel.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_05_s003",
+      "text_group": "teie lend hilineb seoses halbade ilmastikuoludega.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_05_s004",
+      "text_group": "teie lend hilineb lennuliikluspiirangu tõttu.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_05_s005",
+      "text_group": "teie lend hilineb seoses sellega, et lennuki tankimine ei ole veel lõppenud.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_05_s006",
+      "text_group": "teie lend hilineb lennuki hilisema saabumise tõttu.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_05_s007",
+      "text_group": "palume teid oodata, kuni lennufirma saadab uut lennuinfot.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_05_s008",
+      "text_group": "palume teil võtta oma pagas pagasilindi pealt ja suunduda check-in’i alasse ning jääge ootama edasisi juhiseid.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s001",
+      "text_group": "toomkirik, tartu linna vanim hoone, on täis saladusi.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s002",
+      "text_group": "toomkiriku loos leidub asju, mida ei mäleta enam inimesed, vanad ürikud ega kiriku seinadki.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s003",
+      "text_group": "kiriku elu ja kuju kohta on jätkuvalt palju küsimusi, mis on tänapäeval vastuseta või millel on palju tõlgendusi.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_06_s004",
+      "text_group": "keskaegse tartu piiskopkonna peakirik – toomkirik ehk katedraal – peegeldab linna ja laiemalt eesti lugu, selle õitsenguperioode, hävinguid ja taassünde.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_06_s005",
+      "text_group": "juba 800 aastat on hoone kandnud seda erilist vaimsust, mida nüüd kutsutakse tartu vaimuks.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_06_s006",
+      "text_group": "toomkirik on tartu vägevaim sümbol nii sisult kui ka vormilt.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s007",
+      "text_group": "toomkiriku seitsmel korrusel näitab muuseum hoone eri palgeid.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s008",
+      "text_group": "siinne kamber on pühendatud keskaegse kiriku saladustele.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s009",
+      "text_group": "keskajal oli lõuna-eesti tähtsaim riik tartu piiskopkond.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s010",
+      "text_group": "selle keskmes kõrgunud piiskopkonna peakirik – toomkirik ehk katedraal – sümboliseeris piiskoppide võimu.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s011",
+      "text_group": "mitme piiskopi soov oli ehitada oma aja suurejoonelisemat pühakoda.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_06_s012",
+      "text_group": "kuid nii suur hoone ei valminud ühekorraga.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_06_s013",
+      "text_group": "kirikut ehitati kokku ligi 250 aastat – 13. sajandist 16. sajandi alguseni.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s014",
+      "text_group": "see tähendab, et peaaegu kogu piiskopkonna tegutsemise aja jooksul hoonet teatud aja tagant muudeti ja täiendati.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s015",
+      "text_group": "tartu piiskopkond tegutses üle 300 aasta, niisama kaua kestis eestis keskaeg.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_06_s016",
+      "text_group": "piiskopil oli peale kirikliku võimu ka ilmalik võim.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s017",
+      "text_group": "piiskopkonnale kuulusid maad ja valdused, mõisad ja külad lõuna- ja kagu-eestis.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s018",
+      "text_group": "ala kaitsesid ka linnused, millest tuntumad olid otepää ja vastseliina piiskopilinnus.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_06_s019",
+      "text_group": "kuid piiskopkonna süda oli siin toomel.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s020",
+      "text_group": "tartu toomkiriku kõrval paiknes toomkalmistu.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s021",
+      "text_group": "pühakoja ümber laius kõrgete kivist elamutega toomlinn, mis oli sarnane tänase tallinna vanalinnaga, kuid oli heleda paekivi asemel ehitatud punastest tellistest.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s022",
+      "text_group": "piiskopid elasid tänase tähetorni asemel kõrgunud uhkes piiskopilinnuses.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_06_s023",
+      "text_group": "see kõik on ammu jälgi jätmata kadunud.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_06_s024",
+      "text_group": "alles on vaid varemed suurimast kirikust, mis keskajal eesti aladele ehitati.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s001",
+      "text_group": "mälestus muinasajast püsib eestimaalaste geneetilises koodis, eesti keeles, kultuuris ja siinsetes maastikes.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s002",
+      "text_group": "linnused, kivikalmed, lohukivid, põliskülad, kamardunud kivihunnikud ja põllupiirded on tänapäeva maastikul silmaga nähtavad jäljed metalliajast 3800 kuni 800 aastat tagasi.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_07_s003",
+      "text_group": "metalliaeg kestis kokku kolm tuhat aastat.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_07_s004",
+      "text_group": "see on 120 inimpõlve, mille jooksul muutus eesti ala tundmatuseni.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s005",
+      "text_group": "põlislaantest sai kultuurmaastik talude ja neid ümbritsevate põllulappide, ale- ja rohumaadega.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_07_s006",
+      "text_group": "põlluharimine muutus peamiseks elatusalaks, haritavast maast sai omand ja olulisim vara.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_07_s007",
+      "text_group": "sellel ajal hakkas kujunema eesti traditsiooniline külaühiskond ja talupojakultuur, nagu seda tuntakse hilisematest etnograafilistest ja kirjalikest allikatest.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s008",
+      "text_group": "võrreldes kiviaegse püügimajandusega nõudis põllundus enam aega ja sõltus rohkem ilmastikust.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s009",
+      "text_group": "lihtinimeste elu keerleski suures osas vilja- ja karjakasvatuse ümber.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_07_s010",
+      "text_group": "see kujundas nende aastaringi ja viljakuskultusest lähtuva usundi.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s011",
+      "text_group": "teisalt oli inimeste toidulaud püsivam ja energiarikkam kui varem.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_07_s012",
+      "text_group": "nii kasvas rahvaarv metalliajal enam kui kümme korda, olles 13. sajandi alguses jõudnud eesti alal 150 000 inimeseni.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s013",
+      "text_group": "maa maksustamisest, kaubandusest ja röövimisest saadavad tulud olid kohaliku ülikkonna – võimu ja sõjalise eliidi tekkimise aluseks.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s014",
+      "text_group": "metalliaja algul olid ülikud tihedalt seotud pronksitöö ja rahvusvahelise pronksikaubandusega, metalliaja lõpul raua ja karusnaha ekspordiga.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s015",
+      "text_group": "võimu-, käsitöö- ja kaubanduskeskusteks olid linnused.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s016",
+      "text_group": "neist enamik hävitati 13. sajandi ristisõdade käigus, ainult tartust, viljandist ja rakverest said keskaegsed linnad.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s017",
+      "text_group": "esimest korda ilmusid nüüd euroopa kirjalikesse allikatesse sõnad eistland, eistr, millest aja jooksul kujunesid tänapäevased eesti ja eestlased.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s018",
+      "text_group": "ühtset riiki ja identiteeti metalliajal eesti alal siiski ei tekkinud.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_07_s019",
+      "text_group": "rannikuvöönd ja sisemaa jäid omavahel selgelt erinevateks kultuurialadeks.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_08_s001",
+      "text_group": "lugupeetud reisijad!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s002",
+      "text_group": "ametlik julgestusteadeanne.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_08_s003",
+      "text_group": "palun, ärge jätke oma pagasit järelvalveta.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s004",
+      "text_group": "järelvalveta pagas kõrvaldatakse lennujaama volitatud isikute poolt julgeoleku kaalutlustel.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_08_s005",
+      "text_group": "hea reisija!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s006",
+      "text_group": "palun hoia oma asju alati enda juures, sest muidu võid need maha unustada.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s007",
+      "text_group": "mahajäetud asjad viiakse ära, et meil kõigil oleks turvalisem.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s008",
+      "text_group": "aitäh ja head reisi.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s009",
+      "text_group": "tere hommikust, lugupeetud reisijad!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s010",
+      "text_group": "tere päevast, lugupeetud reisijad!",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_08_s011",
+      "text_group": "tere õhtust, lugupeetud reisijad!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s012",
+      "text_group": "alustame pardaleminekut pariisi lennule nr 456 väravast 7.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_08_s013",
+      "text_group": "palume teil esitada pardakaart ning reisidokument avatuna fotoga lehelt.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s014",
+      "text_group": "pardaleminek toimub bussiga.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s015",
+      "text_group": "soovime teile meeldivat lendu!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s016",
+      "text_group": "tähelepanu reisija eesnimi perekonnanimi, kes te lendate berliini lennuga number 123.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_08_s017",
+      "text_group": "palume teil kiirustada (pöörduda) väravasse nr 4.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s018",
+      "text_group": "teie lend on valmis lahkumiseks.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_08_s019",
+      "text_group": "teie lähtevärav on muutunud. uus värav on nr 8.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_08_s020",
+      "text_group": "teie lend hilineb lennuki tehnilise ülevaatuse tõttu.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_09_s001",
+      "text_group": "teie lend hilineb lennuki vahetuse tõttu.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_09_s002",
+      "text_group": "teie lend hilineb tehnilistel põhjustel.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_09_s003",
+      "text_group": "teie lend hilineb seoses halbade ilmastikuoludega.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_09_s004",
+      "text_group": "teie lend hilineb lennuliikluspiirangu tõttu.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_09_s005",
+      "text_group": "teie lend hilineb seoses sellega, et lennuki tankimine ei ole veel lõppenud.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_09_s006",
+      "text_group": "teie lend hilineb lennuki hilisema saabumise tõttu.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_09_s007",
+      "text_group": "palume teid oodata, kuni lennufirma saadab uut lennuinfot.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_09_s008",
+      "text_group": "palume teil võtta oma pagas pagasilindi pealt ja suunduda check-in’i alasse ning jääge ootama edasisi juhiseid.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s001",
+      "text_group": "toomkirik, tartu linna vanim hoone, on täis saladusi.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s002",
+      "text_group": "toomkiriku loos leidub asju, mida ei mäleta enam inimesed, vanad ürikud ega kiriku seinadki.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s003",
+      "text_group": "kiriku elu ja kuju kohta on jätkuvalt palju küsimusi, mis on tänapäeval vastuseta või millel on palju tõlgendusi.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_10_s004",
+      "text_group": "keskaegse tartu piiskopkonna peakirik – toomkirik ehk katedraal – peegeldab linna ja laiemalt eesti lugu, selle õitsenguperioode, hävinguid ja taassünde.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_10_s005",
+      "text_group": "juba 800 aastat on hoone kandnud seda erilist vaimsust, mida nüüd kutsutakse tartu vaimuks.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_10_s006",
+      "text_group": "toomkirik on tartu vägevaim sümbol nii sisult kui ka vormilt.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s007",
+      "text_group": "toomkiriku seitsmel korrusel näitab muuseum hoone eri palgeid.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s008",
+      "text_group": "siinne kamber on pühendatud keskaegse kiriku saladustele.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s009",
+      "text_group": "keskajal oli lõuna-eesti tähtsaim riik tartu piiskopkond.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s010",
+      "text_group": "selle keskmes kõrgunud piiskopkonna peakirik – toomkirik ehk katedraal – sümboliseeris piiskoppide võimu.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s011",
+      "text_group": "mitme piiskopi soov oli ehitada oma aja suurejoonelisemat pühakoda.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_10_s012",
+      "text_group": "kuid nii suur hoone ei valminud ühekorraga.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_10_s013",
+      "text_group": "kirikut ehitati kokku ligi 250 aastat – 13. sajandist 16. sajandi alguseni.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s014",
+      "text_group": "see tähendab, et peaaegu kogu piiskopkonna tegutsemise aja jooksul hoonet teatud aja tagant muudeti ja täiendati.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s015",
+      "text_group": "tartu piiskopkond tegutses üle 300 aasta, niisama kaua kestis eestis keskaeg.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_10_s016",
+      "text_group": "piiskopil oli peale kirikliku võimu ka ilmalik võim.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s017",
+      "text_group": "piiskopkonnale kuulusid maad ja valdused, mõisad ja külad lõuna- ja kagu-eestis.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s018",
+      "text_group": "ala kaitsesid ka linnused, millest tuntumad olid otepää ja vastseliina piiskopilinnus.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_10_s019",
+      "text_group": "kuid piiskopkonna süda oli siin toomel.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s020",
+      "text_group": "tartu toomkiriku kõrval paiknes toomkalmistu.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s021",
+      "text_group": "pühakoja ümber laius kõrgete kivist elamutega toomlinn, mis oli sarnane tänase tallinna vanalinnaga, kuid oli heleda paekivi asemel ehitatud punastest tellistest.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s022",
+      "text_group": "piiskopid elasid tänase tähetorni asemel kõrgunud uhkes piiskopilinnuses.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_10_s023",
+      "text_group": "see kõik on ammu jälgi jätmata kadunud.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_10_s024",
+      "text_group": "alles on vaid varemed suurimast kirikust, mis keskajal eesti aladele ehitati.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s001",
+      "text_group": "mälestus muinasajast püsib eestimaalaste geneetilises koodis, eesti keeles, kultuuris ja siinsetes maastikes.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s002",
+      "text_group": "linnused, kivikalmed, lohukivid, põliskülad, kamardunud kivihunnikud ja põllupiirded on tänapäeva maastikul silmaga nähtavad jäljed metalliajast 3800 kuni 800 aastat tagasi.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-05-04_11_s003",
+      "text_group": "metalliaeg kestis kokku kolm tuhat aastat.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_11_s004",
+      "text_group": "see on 120 inimpõlve, mille jooksul muutus eesti ala tundmatuseni.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s005",
+      "text_group": "põlislaantest sai kultuurmaastik talude ja neid ümbritsevate põllulappide, ale- ja rohumaadega.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_11_s006",
+      "text_group": "põlluharimine muutus peamiseks elatusalaks, haritavast maast sai omand ja olulisim vara.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_11_s007",
+      "text_group": "sellel ajal hakkas kujunema eesti traditsiooniline külaühiskond ja talupojakultuur, nagu seda tuntakse hilisematest etnograafilistest ja kirjalikest allikatest.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s008",
+      "text_group": "võrreldes kiviaegse püügimajandusega nõudis põllundus enam aega ja sõltus rohkem ilmastikust.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s009",
+      "text_group": "lihtinimeste elu keerleski suures osas vilja- ja karjakasvatuse ümber.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_11_s010",
+      "text_group": "see kujundas nende aastaringi ja viljakuskultusest lähtuva usundi.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s011",
+      "text_group": "teisalt oli inimeste toidulaud püsivam ja energiarikkam kui varem.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-05-04_11_s012",
+      "text_group": "nii kasvas rahvaarv metalliajal enam kui kümme korda, olles 13. sajandi alguses jõudnud eesti alal 150 000 inimeseni.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s013",
+      "text_group": "maa maksustamisest, kaubandusest ja röövimisest saadavad tulud olid kohaliku ülikkonna – võimu ja sõjalise eliidi tekkimise aluseks.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s014",
+      "text_group": "metalliaja algul olid ülikud tihedalt seotud pronksitöö ja rahvusvahelise pronksikaubandusega, metalliaja lõpul raua ja karusnaha ekspordiga.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s015",
+      "text_group": "võimu-, käsitöö- ja kaubanduskeskusteks olid linnused.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s016",
+      "text_group": "neist enamik hävitati 13. sajandi ristisõdade käigus, ainult tartust, viljandist ja rakverest said keskaegsed linnad.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s017",
+      "text_group": "esimest korda ilmusid nüüd euroopa kirjalikesse allikatesse sõnad eistland, eistr, millest aja jooksul kujunesid tänapäevased eesti ja eestlased.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s018",
+      "text_group": "ühtset riiki ja identiteeti metalliajal eesti alal siiski ei tekkinud.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-05-04_11_s019",
+      "text_group": "rannikuvöönd ja sisemaa jäid omavahel selgelt erinevateks kultuurialadeks.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-10-14_01_s001",
+      "text_group": "mul on põhiliselt kaks aastaaega.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s002",
+      "text_group": "põhjas ja lõunas on kõik erinev: valgus, aastaajad, arusaamine elust ja surmast.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s003",
+      "text_group": "üks leidis vastaval aastaajal enesel sama häda olevat mis teisel.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s004",
+      "text_group": "1968. aasta suvel me abiellusime.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s005",
+      "text_group": "kolme kuu pärast me abiellume.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-14_01_s006",
+      "text_group": "kui ma ta jätsin, läks aasta mööda ja ta leidis linnast ühe vanapoisi ning abiellus sellega.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s007",
+      "text_group": "kuidas said tema tütar ja minu poeg üldse nii kaugele, et abiellusid?",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s008",
+      "text_group": "milleks sa näiteks oma praeguse naisega abiellusid?",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s009",
+      "text_group": "petsin tüdrukut, kellega abiellusin.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-14_01_s010",
+      "text_group": "pidevalt soovitad sa mul kellegagi abielluda, oled kirjutanud sellest korduvalt.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s011",
+      "text_group": "sama aasta lõpul nad abiellusid.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s012",
+      "text_group": "võib oletada, et seetõttu, et ikkagi nii hilja abiellusin.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s013",
+      "text_group": "hea südamega tüdruk leiab uusi sõpru ja abilisi, kes on toeks rohketes seiklustes.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s014",
+      "text_group": "seekord mitte enam sinu abilisena, vaid sellena, kes ise määrusi annab.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s015",
+      "text_group": "viimases saates osalevadki meie paremad abilised.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s016",
+      "text_group": "sa oled minu sõber ja alati abivalmis inimene.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s017",
+      "text_group": "meie tudengid aitasid koristada kartulit ja aedvilja.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s018",
+      "text_group": "näed, elus ahv ronib!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_01_s019",
+      "text_group": "poiss üritab puuride ees peatuda: elevandid, ahvid, maod.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-14_01_s020",
+      "text_group": "emal ainukesena on õige võti.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-14_02_s001",
+      "text_group": "nüüd on 1990. aasta ja süütan kaks korda päevas ainukese tulekolde, pliidi alla tule.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s002",
+      "text_group": "see oli ka ainukene positiivne elamus terve hämara öö kohta.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s003",
+      "text_group": "talvistel aegadel on trepikoda praktiliselt ainukene koht, kus saab magada rahus ja vaikuses.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s004",
+      "text_group": "tema oli siis ainukene, kes midagi võttis.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s005",
+      "text_group": "aitäh kutsumast, järsku tulengi, vastab naine ja asutab minekut, sest buss sõidab ette.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s006",
+      "text_group": "aitäh sõidu eest ja head teed!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s007",
+      "text_group": "aitäh teile veel kord tema pärast!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s008",
+      "text_group": "aitäh teile, ütles see ilus tüdruk.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s009",
+      "text_group": "aitäh teile, ärge muretsege!",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-14_02_s010",
+      "text_group": "aitäh, et sa mulle oma saart näitasid.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s011",
+      "text_group": "aitäh, taksojuht aitab need sisse tõsta, ütles naine.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s012",
+      "text_group": "aitäh, ärge pakkuge mulle kohvi midagi.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s013",
+      "text_group": "kui asjad nii on, siis ei tohi tüdrukut solvata, et tõused üles, ütled: aitäh, head aega.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s014",
+      "text_group": "tulin sulle aitäh ütlema.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s015",
+      "text_group": "ütles siis: olgu pealegi, aitäh, aga ma ei joo.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-10-14_02_s016",
+      "text_group": "ilmselt ei ole neil nii palju jõudu, et ajalehte või ajakirja välja anda.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-14_02_s017",
+      "text_group": "kui berliinis hakkab 1920. aastate algul ilmuma ajakiri aeg, on ka nooruk selle tellija ja lugeja.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-14_02_s018",
+      "text_group": "ma kavatsen seal koosolekul välja võtta kaks ajakirja ja neist midagi ette lugeda.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s019",
+      "text_group": "pärast selle läbitudeerimist viisin ta tagasi ja võtsin ette uue ajakirja.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-14_02_s020",
+      "text_group": "seal selgus, et vene ajakirjade lugemise harjumusest tuleb nüüdsest peale loobuda.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s001",
+      "text_group": "just see on üks moment, mida rahvusvahelise õiguse ajaloolased peaksid veel tõsisemalt vaatama.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-20_01_s002",
+      "text_group": "kuid see sobib ka sulle suurepäraselt, sest ajaloolane peab kirjutama ja rääkima ainult tõtt.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s003",
+      "text_group": "nüüd on antud ühele ajaloolasele ülesandeid, et kes peab teatud perioode läbi vaatama.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s004",
+      "text_group": "ta aju tegeleb selle tüdrukuga küllalt palju.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-10-20_01_s005",
+      "text_group": "istun köögis aknalaual, tõmban suitsu ja vaatan öösse.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-20_01_s006",
+      "text_group": "toimikuid ja muid pabereid on aknalaudadel, toolidel ja lausa põrandal tornide viisi.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s007",
+      "text_group": "kui teid kuulda võtta, siis ma peaksin hoopis alasti minema, sõnas kiilaspäine isa.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s008",
+      "text_group": "lõpuks seisis ta alasti keset tuba.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-10-20_01_s009",
+      "text_group": "voodid seisid alasti ja häbenedes teineteise kõrval, varustus aga ootas hunnikusse kanditult laual.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s010",
+      "text_group": "avatakse uus eesti keele rühm algajaile.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s011",
+      "text_group": "algklassides on ehk veel võimalik lapsi uskuma panna, et mäng tööga on tõsine asi.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s012",
+      "text_group": "siin kirjutab üks soome alkohoolik.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s013",
+      "text_group": "ta tõusis püsti ja läks kohvikusse, mis asus samas majas, toimetusest mõned korrused allpool.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s014",
+      "text_group": "alumisel korrusel oli kummalgi pool ust kaks akent, mis sarnanesid maja kõigi teiste akendega.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-20_01_s015",
+      "text_group": "elutoas on suur seinakapp ja selle alumises sahtlis seisavad riiete all kalliskivid.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s016",
+      "text_group": "istusime alumise korruse hallis kamina ääres ning igaüks mõtles oma mõtteid.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s017",
+      "text_group": "kirjutuslaua alumises sahtlis.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s018",
+      "text_group": "sinna üles ei ole kuulda koletut kisa, mis valitsemas alumistel korrustel.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s019",
+      "text_group": "esimest korda kohtan nii andekat last.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-20_01_s020",
+      "text_group": "sulle nad ju ometi andestasid.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s001",
+      "text_group": "andestage, aeg on hiline!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s002",
+      "text_group": "keegi ei suuda unustada ega andestada.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s003",
+      "text_group": "ma ei andesta endale kunagi, et ma võisin oma sõbrast nii mõelda.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-10-21_01_s004",
+      "text_group": "mina ei suuda seda neile vist iialgi andestada.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s005",
+      "text_group": "saali jagatakse ankeet, millele vastates aitab igaüks kaasa.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-21_01_s006",
+      "text_group": "niisugune ansambel ei saa eksisteerida ja välja kujuneda päris ilma toetuseta.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s007",
+      "text_group": "see ansambel käis muuseas esinemas ka kuubas, kus ta sai väga hea vastuvõtu osaliseks.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s008",
+      "text_group": "seekordsel kontserdil jättis ansambli esinemine üldiselt igati hea mulje.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s009",
+      "text_group": "vaatasime ansambli proovi vaheajal fotosid lavastusest.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-21_01_s010",
+      "text_group": "üle hulga aja on meil nüüd jälle ansambel, kes on otsustanud tõsiselt tegelda selle raske alaga.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s011",
+      "text_group": "kinnised anumad näisid ainsad õiged olevat.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-10-21_01_s012",
+      "text_group": "mitu korda kargas püsti ja läks aparaadi taha vaatama, kas meie omad juba tulevad.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-21_01_s013",
+      "text_group": "neil võivad isegi aparaadid olla.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-10-21_01_s014",
+      "text_group": "apelsinid koorin ise ära; naised seda tööd ei oska.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s015",
+      "text_group": "kui te saite näiteks kehva arbuusi, võib selle alati parema vastu vahetada.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s016",
+      "text_group": "võib osta terve arbuusi või osa sellest.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s017",
+      "text_group": "arg mees ta ei olnud, kuid uhke ja ülbe.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-21_01_s018",
+      "text_group": "jõin natuke, mängisin kasiinos oma raha maha, siis kaotasin võtme ara, hilinesin viimasele rongile.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s019",
+      "text_group": "mina ei oska enda kohta ütelda olen ma julge või arg.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-21_01_s020",
+      "text_group": "ma teesklesin argpüksi ja meelitasin sind endale järgnema.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-22_01_s001",
+      "text_group": "sa arvasid, et ma olen argpüks.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-22_01_s002",
+      "text_group": "et setumaa külades teataks oma armsaid laule ja kombeid ka siis, kui paremad ajad ükskord saabuvad.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s003",
+      "text_group": "head armsad inimesed, kuigi neil polnud minuga asja.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s004",
+      "text_group": "meie ei unusta sind kunagi, armas ema, ega jäta sind hätta.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s005",
+      "text_group": "millest see kõik meie armsal kodumaal alguse sai?",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s006",
+      "text_group": "minu ümber istus palju õnnelikke lapsi ja nad olid nii armsad.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s007",
+      "text_group": "oh kui palju armsaid asju meelde tuli!",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s008",
+      "text_group": "õnneks on see armas tüdruk hea ja kannatlik, ehkki pulmad viibivad.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s009",
+      "text_group": "tule külla, ega mul naine armukade ole.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s010",
+      "text_group": "kas sa ka tead, mis tähendab armuke olla?",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s011",
+      "text_group": "sa tahtsid mind ainult oma armukeseks teha.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s012",
+      "text_group": "kellesse te enne armusite?",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-10-22_01_s013",
+      "text_group": "olen endalt sadu kordi küsinud, miks mehed naistesse armuvad, ja ei oska sellele vastata.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s014",
+      "text_group": "veel ukse vahelt vaatas ta mulle oma armunud pilguga otsa ja kiirustas siis minema.",
+      "split": "test"
+    },
+    {
+      "id": "studio_2026-10-22_01_s015",
+      "text_group": "aga olenemata tingimustest on arukas pedagoog alati teadnud, mida õpetada ja kuidas õpetada.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s016",
+      "text_group": "esimesed on ausad ja arukad mehed, kes oma töökusega kiiresti talu tõusule viivad.",
+      "split": "val"
+    },
+    {
+      "id": "studio_2026-10-22_01_s017",
+      "text_group": "ja julgen nüüd oma arvamuse välja öelda, et juubeli pidamine oli siiski arukas tegu.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s018",
+      "text_group": "ma ei tea, kas suutsin ennast arusaadavaks teha.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s019",
+      "text_group": "raha kohta käivad reeglid peaksid olema täpsed ja kõigile arusaadavad.",
+      "split": "train"
+    },
+    {
+      "id": "studio_2026-10-22_01_s020",
+      "text_group": "on vist küll arusaadav, kelleks sai heleda peaga mees tumeda peaga tüdruku jaoks!",
+      "split": "train"
+    }
+  ]
+}
