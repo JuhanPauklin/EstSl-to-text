@@ -29,7 +29,7 @@ Matching clips by movement scored 19.10 chrF. Randomly swapping those answers be
 
 First we could try **Uni-Sign**, an existing model that takes body and hand movement coordinates and generates text. It uses **mT5**, a model already trained on written text in many languages, including Estonian, to generate the sentences. The parts are already connected, so we could adapt the existing model using our coordinate sequences and their Estonian translations.
 
-Before training, we need to check the input format. Uni-Sign expects 2D coordinates and confidence scores, while our files contain 3D coordinates. We need to work out whether we can convert these properly. It also hasn’t been shown to translate EstSL, so that would be our experiment.
+For the original studio data, we still need to check the input format. Uni-Sign expects 2D coordinates and confidence scores, while those files contain 3D coordinates. We need to work out whether we can convert these properly. It also hasn’t been shown to translate EstSL, so that would be our experiment.
 
 **SignCLIP** is another model we could try. It has been trained to match sign language movements with text descriptions, including EstSL examples. It doesn’t generate sentences itself, but we could connect it to a text-generation model such as mT5. That would take more work than adapting Uni-Sign, so we could leave it as a later comparison.
 
@@ -43,8 +43,25 @@ For more real data, **SignVerse** has about 33.5 minutes of EstSL with subtitles
 
 **Sign-Bibles** has about 2h40 of EstSL and already includes coordinates. Its text is English and covers whole passages. We could find the corresponding Estonian Bible text, but matching individual sentences to the movements would take more work.
 
-**ERR** also has news in sign language with subtitles. A lot of potential data, but probably not that feasible to extract it for our use.
+**ERR** has news in sign language with subtitles. We extracted the first batch; details below.
 
 We should also try a harder test split later. Right now, similar sentence templates can appear in both training and test, so the results may look better than they would on completely unfamiliar content.
 
 Model/data links: [Uni-Sign](https://github.com/ZechengLi19/Uni-Sign), [SignCLIP](https://aclanthology.org/2024.emnlp-main.518/), [mT5](https://huggingface.co/google/mt5-base), [Open Sign Bibles](https://huggingface.co/datasets/bible-nlp/sign-bibles), [ERR](https://jupiter.err.ee/1038581/ak-viipekeeles).
+
+## ERR first batch
+
+73 episodes, about 7 hours of footage, 785,408 frames for the coordinates and 593 story/text pairs. Extracted with Uni-Sign's lightweight pose extractor.
+
+The text comes from automatic subtitles. Some clips include cutaways or unrelated hand movements, but manually looking at some of it it, it seems like its atleast 90% accurate. If this shows promising results, I can get more data and clean it up better. Need a beefier GPU though, this took 9 hours of running to get. In total there are about 218 hours (currently only 7 is extracted) of footage we could possibly get 
+
+`err_estsl_v1.tar.gz` is [ħere](https://drive.google.com/file/d/1J67zpWnQRaCkfC2aJT1EYX49MlolQByT/view?usp=sharing). Extract it into `data/`, giving `data/err_estsl_v1/`. The fixed split is in `splits/err_v1/`: 410 train / 89 val / 94 test pairs, split by episode and date. 
+
+```python
+from src.err_data import ERRDataset
+
+train = ERRDataset("data/err_estsl_v1", split="train")
+sample = train[0]  # keypoints, scores, timestamps, text and flags
+```
+
+For Uni-Sign, `make_unisign_dataset(root, "train", upstream=datasets)` uses its own pose preprocessing and batching (`datasets` is Uni-Sign's module). Use pose-only mode: no RGB videos or gloss labels here. The adapter keeps every frame unless we set `stride` or `max_frames`; these stories are much longer than the usual 256-frame input. This still needs wiring into the training script, and no translation model has been trained yet.

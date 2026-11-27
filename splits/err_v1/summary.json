@@ -1,0 +1,29 @@
+{
+  "release": "err_estsl_v1",
+  "completed_episodes": 73,
+  "episode_hours": 8.726755555555556,
+  "frames": 785408,
+  "pairs": 593,
+  "paired_hours": 6.892618333333333,
+  "flagged_pairs": 469,
+  "split_counts": {
+    "train": {
+      "episodes": 51,
+      "pairs": 410
+    },
+    "val": {
+      "episodes": 11,
+      "pairs": 89
+    },
+    "test": {
+      "episodes": 11,
+      "pairs": 94
+    }
+  },
+  "shared_exact_text_counts": {
+    "train/val": 3,
+    "train/test": 2,
+    "val/test": 3
+  },
+  "notes": "No filtering of flags or closing messages. No videos. Only completed episodes; two timing failures and one partial episode excluded."
+}

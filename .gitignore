@@ -52,3 +52,8 @@ sentences/
 video/
 
 .ruff_cache/
+
+# ERR coordinate releases are shared separately
+err_estsl_*.tar*
+err_estsl_*/
+exports/
