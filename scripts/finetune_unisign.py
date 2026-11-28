@@ -75,6 +75,18 @@ def parse_args():
     t.add_argument("--grad-accum", type=int, default=2)
     t.add_argument("--lr", type=float, default=1e-4)
     t.add_argument("--weight-decay", type=float, default=1e-4)
+    t.add_argument(
+        "--pose-lr-scale",
+        type=float,
+        default=1.0,
+        help="Pose encoder learning rate = --lr times this (e.g. 10)",
+    )
+    t.add_argument(
+        "--max-same-text",
+        type=int,
+        default=0,
+        help="Training only: keep at most N pairs with identical text (0 = off)",
+    )
     t.add_argument("--warmup-ratio", type=float, default=0.05)
     t.add_argument(
         "--lr-schedule",
@@ -345,19 +357,45 @@ def run_eval(model, loader, args, device, dtype, out_path=None):
 
 
 def make_optimizer(model, args):
-    decay, no_decay = [], []
+    """mT5 at --lr; everything else (the pose encoder) at --lr * --pose-lr-scale."""
+    buckets = {}
     for name, param in model.named_parameters():
-        if param.requires_grad:
-            (no_decay if param.ndim < 2 or "norm" in name.lower() else decay).append(param)
+        if not param.requires_grad:
+            continue
+        side = "text" if name.startswith("mt5_model.") else "pose"
+        decay = not (param.ndim < 2 or "norm" in name.lower())
+        buckets.setdefault((side, decay), []).append(param)
     groups = [
-        {"params": decay, "weight_decay": args.weight_decay},
-        {"params": no_decay, "weight_decay": 0.0},
+        {
+            "params": params,
+            "side": side,
+            "lr": args.lr * (args.pose_lr_scale if side == "pose" else 1.0),
+            "weight_decay": args.weight_decay if decay else 0.0,
+        }
+        for (side, decay), params in buckets.items()
     ]
     if args.optimizer == "adamw8bit":
         import bitsandbytes as bnb
 
         return bnb.optim.AdamW8bit(groups, lr=args.lr, eps=1e-9)
     return torch.optim.AdamW(groups, lr=args.lr, eps=1e-9)
+
+
+def cap_repeated_texts(samples, limit, seed):
+    """Keep at most `limit` training pairs per identical (normalised) text."""
+    rng = random.Random(seed)
+    groups = {}
+    for row in samples:
+        groups.setdefault(" ".join(row["text"].lower().split()), []).append(row)
+    kept = []
+    for rows in groups.values():
+        kept += rows if len(rows) <= limit else rng.sample(rows, limit)
+    top = sorted(groups.items(), key=lambda kv: -len(kv[1]))[:3]
+    print(
+        f"--max-same-text {limit}: {len(samples)} -> {len(kept)} training pairs; most repeated:",
+        "; ".join(f"{len(rows)}x '{text[:40]}'" for text, rows in top),
+    )
+    return sorted(kept, key=lambda row: row["id"])
 
 
 def log(output, record):
@@ -415,6 +453,8 @@ def main():
 
     train_data = load_split(args, "train")
     val_data = load_split(args, "val")
+    if args.max_same_text:
+        train_data.samples = cap_repeated_texts(train_data.samples, args.max_same_text, args.seed)
     if args.overfit:
         train_data.samples = train_data.samples[: args.overfit]
         val_data.samples = list(train_data.samples)
@@ -465,7 +505,8 @@ def main():
             "epoch": epoch,
             "step": step,
             "train_loss": total / max(1, count),
-            "lr": scheduler.get_last_lr()[0],
+            "lr": next(g["lr"] for g in optimizer.param_groups if g["side"] == "text"),
+            "lr_pose": next(g["lr"] for g in optimizer.param_groups if g["side"] == "pose"),
             "seconds": round(time.time() - start),
         }
         if device.type == "cuda":
