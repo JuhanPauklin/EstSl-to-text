@@ -116,6 +116,12 @@ def parse_args():
     g.add_argument("--repetition-penalty", type=float, default=1.0)
     g.add_argument("--eval-batch-size", type=int, default=4)
     g.add_argument("--non-strict", action="store_true", help="Allow missing/unexpected keys")
+    g.add_argument(
+        "--fresh-mt5",
+        action="store_true",
+        help="Load only the pose encoder from --checkpoint and keep the original "
+        "mT5-base (its Chinese-trained decoder is replaced)",
+    )
     return p.parse_args()
 
 
@@ -181,12 +187,28 @@ def build_model(args, device):
     model = Uni_Sign(upstream_args)
     if args.checkpoint:
         state = torch.load(args.checkpoint, map_location="cpu", weights_only=True)["model"]
+        if args.fresh_mt5:
+            # Keep the original multilingual mT5; take only the pose side from the checkpoint.
+            state = {k: v for k, v in state.items() if not k.startswith("mt5_model.")}
+            result = model.load_state_dict(state, strict=False)
+            wrong = [k for k in result.missing_keys if not k.startswith("mt5_model.")]
+            if wrong or result.unexpected_keys:
+                sys.exit(
+                    f"Pose weights did not match: missing {wrong}, "
+                    f"unexpected {result.unexpected_keys}"
+                )
+            print(f"Loaded pose encoder from {args.checkpoint}; mT5 from {config.mt5_path}")
+            return finish_model(model, args, device)
         result = model.load_state_dict(state, strict=not args.non_strict)
         print(f"Loaded {args.checkpoint}")
         if args.non_strict:
             print("  missing:", result.missing_keys, "\n  unexpected:", result.unexpected_keys)
     else:
         print("WARNING: no --checkpoint, pose encoder starts from random weights")
+    return finish_model(model, args, device)
+
+
+def finish_model(model, args, device):
     if args.grad_checkpointing:
         model.mt5_model.gradient_checkpointing_enable()
         model.mt5_model.config.use_cache = False
