@@ -76,6 +76,18 @@ def parse_args():
     t.add_argument("--lr", type=float, default=1e-4)
     t.add_argument("--weight-decay", type=float, default=1e-4)
     t.add_argument("--warmup-ratio", type=float, default=0.05)
+    t.add_argument(
+        "--lr-schedule",
+        choices=["cosine", "constant"],
+        default="cosine",
+        help="constant = flat after warmup (useful for overfit checks)",
+    )
+    t.add_argument(
+        "--blind",
+        action="store_true",
+        help="Diagnostic: zero all pose input. If a normal run is no better than "
+        "this, the model is not using the poses",
+    )
     t.add_argument("--label-smoothing", type=float, default=0.2)
     t.add_argument("--grad-clip", type=float, default=1.0)
     t.add_argument(
@@ -95,6 +107,13 @@ def parse_args():
     g.add_argument("--prompt", default="Translate sign language video to Estonian: ")
     g.add_argument("--max-new-tokens", type=int, default=256)
     g.add_argument("--num-beams", type=int, default=4)
+    g.add_argument(
+        "--no-repeat-ngram-size",
+        type=int,
+        default=0,
+        help="e.g. 3 blocks 'Ukraina Ukraina Ukraina' loops (0 = off)",
+    )
+    g.add_argument("--repetition-penalty", type=float, default=1.0)
     g.add_argument("--eval-batch-size", type=int, default=4)
     g.add_argument("--non-strict", action="store_true", help="Allow missing/unexpected keys")
     return p.parse_args()
@@ -208,8 +227,14 @@ def to_device(src, device, dtype):
     }
 
 
-def loss_fn(model, src, texts, args):
-    embeds, mask = encoder_inputs(model, src, args.prompt)
+def blind(src):
+    """Zero every pose part but keep the mask: the model sees only the prompt."""
+    return {
+        key: value if key not in PARTS else torch.zeros_like(value) for key, value in src.items()
+    }
+
+
+def target_labels(model, texts, args, device):
     target = model.mt5_tokenizer(
         texts,
         padding=True,
@@ -217,8 +242,16 @@ def loss_fn(model, src, texts, args):
         max_length=args.max_target_tokens,
         return_tensors="pt",
     )
-    labels = target["input_ids"].to(embeds.device)
+    labels = target["input_ids"].to(device)
     labels[labels == model.mt5_tokenizer.pad_token_id] = -100
+    return labels
+
+
+def loss_fn(model, src, texts, args):
+    if args.blind:
+        src = blind(src)
+    embeds, mask = encoder_inputs(model, src, args.prompt)
+    labels = target_labels(model, texts, args, embeds.device)
     logits = model.mt5_model(inputs_embeds=embeds, attention_mask=mask, labels=labels).logits
     return torch.nn.functional.cross_entropy(
         logits.float().reshape(-1, logits.shape[-1]),
@@ -240,21 +273,39 @@ def non_latin_share(texts):
 def run_eval(model, loader, args, device, dtype, out_path=None):
     model.eval()
     names, preds, refs = [], [], []
+    loss_sum, correct, tokens = 0.0, 0, 0
     for batch_names, src, texts in loader:
         src = to_device(src, device, dtype)
+        if args.blind:
+            src = blind(src)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.type == "cuda"):
             embeds, mask = encoder_inputs(model, src, args.prompt)
+            # Teacher-forced loss/accuracy: separates "did it learn" from "does decoding work"
+            labels = target_labels(model, texts, args, embeds.device)
+            logits = model.mt5_model(
+                inputs_embeds=embeds, attention_mask=mask, labels=labels
+            ).logits.float()
+            keep = labels != -100
+            loss_sum += torch.nn.functional.cross_entropy(
+                logits[keep], labels[keep], reduction="sum"
+            ).item()
+            correct += (logits.argmax(-1)[keep] == labels[keep]).sum().item()
+            tokens += keep.sum().item()
             out = model.mt5_model.generate(
                 inputs_embeds=embeds,
                 attention_mask=mask,
                 max_new_tokens=args.max_new_tokens,
                 num_beams=args.num_beams,
+                no_repeat_ngram_size=args.no_repeat_ngram_size,
+                repetition_penalty=args.repetition_penalty,
             )
         preds += model.mt5_tokenizer.batch_decode(out, skip_special_tokens=True)
         refs += texts
         names += batch_names
     preds = [p.strip() for p in preds]
     scores, signatures = text_scores(preds, refs)
+    scores["loss"] = loss_sum / max(1, tokens)
+    scores["token_acc"] = correct / max(1, tokens)
     scores["non_latin_share"] = non_latin_share(preds)
     scores["empty_predictions"] = sum(not p for p in preds)
     if out_path:
@@ -363,6 +414,8 @@ def main():
     def lr_lambda(step):
         if step < warmup:
             return (step + 1) / max(1, warmup)
+        if args.lr_schedule == "constant":
+            return 1.0
         progress = (step - warmup) / max(1, steps - warmup)
         return 0.5 * (1 + math.cos(math.pi * min(1.0, progress)))
 
@@ -395,9 +448,8 @@ def main():
         }
         if device.type == "cuda":
             record["max_gpu_gb"] = round(torch.cuda.max_memory_allocated() / 2**30, 1)
-        torch.save({"model": model.state_dict(), "epoch": epoch}, output / "last.pt")
-
         if epoch % args.eval_every == 0 or epoch == args.epochs:
+            torch.save({"model": model.state_dict(), "epoch": epoch}, output / "last.pt")
             scores, _ = run_eval(
                 model,
                 val_loader,

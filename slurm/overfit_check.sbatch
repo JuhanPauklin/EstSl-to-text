@@ -1,8 +1,10 @@
 #!/bin/bash
-# Sanity check before the real run: can the model memorise 10 ERR stories?
-# Validation runs on the same 10, so chrF should climb far above the full run's. If it
-# stays low, something in the pipeline is broken. A 40 GB A100 is enough for this.
+# Sanity check: can the model memorise N training stories? Validation runs on the same N.
+# Healthy: train_loss and val_loss fall towards ~0.1-0.5, val_token_acc climbs past ~0.9,
+# predictions reproduce the references. Defaults: 10 stories, constant lr 1e-4.
 #   sbatch slurm/overfit_check.sbatch
+#   sbatch --export=ALL,N=1 slurm/overfit_check.sbatch                    # one story
+#   sbatch --export=ALL,EXTRA_ARGS=--blind slurm/overfit_check.sbatch     # poses hidden
 #SBATCH --job-name=unisign-overfit
 #SBATCH --account=ealloc_ati-1-tran
 #SBATCH --partition=gpu
@@ -14,6 +16,11 @@
 set -euo pipefail
 
 UNISIGN_DIR=${UNISIGN_DIR:-$HOME/Uni-Sign}
+N=${N:-10}
+LR=${LR:-1e-4}
+EPOCHS=${EPOCHS:-200}
+EVAL_EVERY=${EVAL_EVERY:-25}
+EXTRA_ARGS=${EXTRA_ARGS:-}
 
 module load miniconda3
 eval "$(conda shell.bash hook)"
@@ -25,6 +32,8 @@ python scripts/finetune_unisign.py \
     --unisign-dir "$UNISIGN_DIR" \
     --checkpoint "$UNISIGN_DIR/pretrained_weight/csl_stage1_weight.pth" \
     --data-root data/err_estsl_v1 \
-    --output-dir "outputs/unisign/overfit_${SLURM_JOB_ID}" \
-    --overfit 10 --epochs 60 --eval-every 10 --patience 100 \
-    --batch-size 2 --grad-accum 1 --lr 3e-4 --label-smoothing 0 --num-workers 6
+    --output-dir "outputs/unisign/overfit_n${N}_${SLURM_JOB_ID}" \
+    --overfit "$N" --epochs "$EPOCHS" --eval-every "$EVAL_EVERY" --patience 1000 \
+    --batch-size 2 --grad-accum 1 --lr "$LR" --lr-schedule constant --warmup-ratio 0.02 \
+    --label-smoothing 0 --stride 2 --num-workers 6 \
+    $EXTRA_ARGS
