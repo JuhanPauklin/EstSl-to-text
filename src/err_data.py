@@ -8,14 +8,18 @@ import numpy as np
 
 
 class ERRDataset:
-    def __init__(self, root, split=None):
+    def __init__(self, root, split=None, samples_path=None, splits_path=None):
+        """samples_path/splits_path default to the copies inside root."""
         self.root = Path(root)
+        samples_path = Path(samples_path or self.root / "samples.jsonl")
         rows = [
             json.loads(line)
-            for line in (self.root / "samples.jsonl").read_text().splitlines()
+            for line in samples_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
         ]
         if split is not None:
-            splits = json.loads((self.root / "splits.json").read_text())
+            splits_path = Path(splits_path or self.root / "splits.json")
+            splits = json.loads(splits_path.read_text(encoding="utf-8"))
             allowed = set(splits["samples"][split])
             rows = [row for row in rows if row["id"] in allowed]
         self.samples = rows
@@ -59,9 +63,7 @@ def unisign_pose(sample, stride=1, max_frames=None):
         raise ValueError("Empty sequence")
     indices = np.unique(np.r_[np.arange(0, count, stride), count - 1])
     if max_frames is not None and len(indices) > max_frames:
-        indices = indices[
-            np.linspace(0, len(indices) - 1, max_frames).round().astype(int)
-        ]
+        indices = indices[np.linspace(0, len(indices) - 1, max_frames).round().astype(int)]
     xy = sample["keypoints"][indices].astype(np.float32, copy=True)
     scores = sample["scores"][indices].astype(np.float32, copy=True)
     valid = np.isfinite(xy).all(axis=-1) & np.isfinite(scores)
@@ -85,9 +87,7 @@ def make_unisign_dataset(root, split, upstream, *, stride=1, max_frames=None):
         def __getitem__(self, index):
             sample = self.data[index]
             pose = unisign_pose(sample, stride, max_frames)
-            parts = upstream.load_part_kp(
-                pose["keypoints"], pose["scores"], force_ok=True
-            )
+            parts = upstream.load_part_kp(pose["keypoints"], pose["scores"], force_ok=True)
             return sample["metadata"]["id"], parts, sample["text"], "", {}
 
     return UniSignERRDataset()
@@ -112,18 +112,14 @@ def export_unisign(root, output):
     splits = json.loads((Path(root) / "splits.json").read_text())
     for split, ids in splits["samples"].items():
         (output / f"{split}.json").write_text(
-            json.dumps(
-                {name: labels[name] for name in ids}, ensure_ascii=False, indent=2
-            )
+            json.dumps({name: labels[name] for name in ids}, ensure_ascii=False, indent=2)
         )
 
 
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(
-        description="Export ERR poses to Uni-Sign demo-format pickles"
-    )
+    parser = argparse.ArgumentParser(description="Export ERR poses to Uni-Sign demo-format pickles")
     parser.add_argument("root")
     parser.add_argument("output")
     args = parser.parse_args()
