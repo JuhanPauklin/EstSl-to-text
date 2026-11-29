@@ -65,3 +65,21 @@ sample = train[0]  # keypoints, scores, timestamps, text and flags
 ```
 
 For Uni-Sign, `make_unisign_dataset(root, "train", upstream=datasets)` uses its own pose preprocessing and batching (`datasets` is Uni-Sign's module). Use pose-only mode: no RGB videos or gloss labels here. The adapter keeps every frame unless we set `stride` or `max_frames`; these stories are much longer than the usual 256-frame input. This still needs wiring into the training script, and no translation model has been trained yet.
+
+
+# Preliminary results
+
+On 7h of ERR footage, extracted with Unisign's Pose Extractor and then training with story level pairs, and also sentence level pairs. To get Sentence level pairs, I used https://github.com/J22Melody/SEA to split the story level paring to subtitle level, and merged subtitles until either ". , ! ?" Altough SEA uses MediaPipe outputs as inputs, small conversion to RTMPose outputs, and using it gave a very similar segmentation compared to MediaPipe on a test episode. 
+
+The sentence level may have been noisy, since there is no ground truth to check against (and we don't speak sign language), so it is hard to know if the sign sequence really does match up well with the sentence. If we trust results posted in (SEA)[https://github.com/J22Melody/SEA], it should work well enough, however. Also the subtitles are automatically generated from speech, which are not always perfect.
+
+| Experiment | Pose | Blind | Conclusion |
+|---|---|---|---|
+| Overfit, 10 stories | chrF 96.8 | 24.8 | Pipeline works; the model *can* use poses |
+| Overfit, 50 sentences | 39.2 | 19.7 | Also at sentence level |
+| Full, story level (val) | 23.4 | 25.9 | No transfer to unseen stories |
+| Full, sentence level + text cap + stride 1 (test) | 17.93 | 18.15 | No transfer to unseen sentences |
+| Same, mT5 slowed 10× (test) | 9.19 | 18.15 | Forcing reliance on poses hurts |
+| Pose learning rate 10× (overfit 50) | 21.6 | 19.7 | Breaks the pretrained encoder |
+
+The results are clear, the model can memorize the connection between a pose and a sentence. But 7h of noisy ERR data, even split at the sentence level, is not enough to generalize. A blind model, which isn't given any pose data, does just as well. More data is needed or we need to change our approach.
