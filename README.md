@@ -82,4 +82,4 @@ The sentence level may have been noisy, since there is no ground truth to check 
 | Same, mT5 slowed 10× (test) | 9.19 | 18.15 | Forcing reliance on poses hurts |
 | Pose learning rate 10× (overfit 50) | 21.6 | 19.7 | Breaks the pretrained encoder |
 
-The results are clear, the model can memorize the connection between a pose and a sentence. But 7h of noisy ERR data, even split at the sentence level, is not enough to generalize. A blind model, which isn't given any pose data, does just as well. More data is needed or we need to change our approach.
+The results are clear, the model can memorize the connection between a pose and a sentence. But 7h of noisy ERR data, even split at the sentence level, is not enough to generalize. A blind model, which isn't given any pose data, does just as well. The predictions were mainly just repeating stock phrases - it learns the ERR news "language", but not the connection to poses. More data is needed or we need to change our approach. 
