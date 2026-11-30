@@ -19,6 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["jupyter", "pytest", "ruff"]
 dl = ["keras", "tensorflow"]
+studio-pose = ["opencv-python>=4.8", "rtmlib==0.0.13"]
 
 [tool.setuptools.packages.find]
 where = ["."]

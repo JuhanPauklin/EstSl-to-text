@@ -65,6 +65,39 @@ python scripts/finetune_unisign.py --unisign-dir ../Uni-Sign --eval-only --split
 Copy `best.pt` from the cluster and the `mt5-base` folder into `../Uni-Sign/pretrained_weight/`
 (the script reads the tokenizer and config from there). On Linux/macOS use `\` instead of `^`.
 
+### Extracting Uni-Sign poses from the studio videos
+
+The studio `data/video/` directory contains one primary video clip per sentence,
+named `<recording-id>_<zero-based-index>.mp4`, plus `_dark` and `_white` variants.
+The extractor uses the primary clip paired by the sentence annotation's `video`
+and one-based `index`; it does not use the original-recording frame bounds to
+crop these already segmented clips.
+
+Install the optional studio-pose dependencies in the active environment:
+
+```bash
+pip install -e ".[studio-pose]"
+```
+
+For GPU extraction, install an `onnxruntime-gpu` build compatible with the
+machine's CUDA environment. CPU extraction is available with `--device cpu`.
+
+Run a short smoke test first, then extract all 242 clips:
+
+```bash
+python scripts/extract_studio_poses.py --unisign-dir "$HOME/Uni-Sign" \
+    --device cuda --limit 3 --output-dir data/studio_unisign_smoke
+python scripts/extract_studio_poses.py --unisign-dir "$HOME/Uni-Sign" --device cuda
+```
+
+The default output is `data/studio_unisign_v1/`: one `.npz` per sentence under
+`poses/`, plus `samples.jsonl` containing targets, split assignments, source
+video names, and annotation metadata. Each archive stores normalized
+`keypoints` shaped `[frames, 133, 2]`, `scores` shaped `[frames, 133]`, local
+frame indices, and timestamps. Frame counts must match the annotation before
+the sample is accepted. `_dark` and `_white` variants are deliberately excluded
+to avoid duplicate training examples.
+
 ### Linting and formatting
 
 CI runs these on every push to `main` and on pull requests. Run them locally before pushing:
