@@ -6,6 +6,64 @@ from pathlib import Path
 import numpy as np
 
 
+class StudioDataset:
+    """Load studio pose/text examples from the preprocessing manifest."""
+
+    def __init__(self, root, split, samples_path=None):
+        if split not in {"train", "val", "test"}:
+            raise ValueError(f"Unknown split: {split}")
+        self.root = Path(root)
+        path = Path(samples_path or self.root / "samples.jsonl")
+        rows = [
+            json.loads(line)
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        seen = set()
+        self.samples = []
+        for row in rows:
+            sample_id = row["id"]
+            if sample_id in seen:
+                raise ValueError(f"Duplicate studio sample ID: {sample_id}")
+            seen.add(sample_id)
+            if row["split"] not in {"train", "val", "test"}:
+                raise ValueError(f"Invalid split for {sample_id}: {row['split']}")
+            if not isinstance(row.get("text"), str) or not row["text"].strip():
+                raise ValueError(f"Missing target text for studio sample {sample_id}")
+            if not isinstance(row.get("pose_file"), str) or not row["pose_file"]:
+                raise ValueError(f"Missing pose_file for studio sample {sample_id}")
+            if row["split"] == split:
+                self.samples.append(row)
+
+    def __len__(self):
+        return len(self.samples)
+
+    def __getitem__(self, index):
+        row = self.samples[index]
+        pose_path = self.root / row["pose_file"]
+        with np.load(pose_path, allow_pickle=False) as archive:
+            missing = {"keypoints", "scores"} - set(archive.files)
+            if missing:
+                raise ValueError(f"Missing {sorted(missing)} in studio pose archive {pose_path}")
+            keypoints = archive["keypoints"]
+            scores = archive["scores"]
+
+        if keypoints.ndim != 3 or keypoints.shape[1:] != (133, 2):
+            raise ValueError(f"Invalid keypoints shape in {pose_path}: {keypoints.shape}")
+        if scores.shape != keypoints.shape[:2]:
+            raise ValueError(f"Invalid scores shape in {pose_path}: {scores.shape}")
+        if "frames" in row and len(keypoints) != row["frames"]:
+            raise ValueError(
+                f"Frame count mismatch for {row['id']}: {len(keypoints)} != {row['frames']}"
+            )
+        return {
+            "keypoints": keypoints,
+            "scores": scores,
+            "text": row["text"],
+            "metadata": row,
+        }
+
+
 def build_studio_samples(data_root, split_path):
     """Read sentence annotations and pair each one with its indexed video clip."""
     data_root = Path(data_root)

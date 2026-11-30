@@ -98,6 +98,32 @@ frame indices, and timestamps. Frame counts must match the annotation before
 the sample is accepted. `_dark` and `_white` variants are deliberately excluded
 to avoid duplicate training examples.
 
+The Uni-Sign trainer accepts this manifest with `--dataset studio`; it defaults
+to `data-root/samples.jsonl` and reads the split from each row:
+
+```bash
+python scripts/finetune_unisign.py --unisign-dir "$HOME/Uni-Sign" \
+    --checkpoint "$HOME/Uni-Sign/pretrained_weight/csl_stage1_weight.pth" \
+    --dataset studio --data-root data/studio_unisign_v1 \
+    --output-dir outputs/unisign/studio_overfit --overfit 10 \
+    --epochs 20 --eval-every 1 --num-workers 2
+```
+
+`--overfit 10` is a pipeline sanity check, not a validation result: it trains
+and validates on the same first 10 training examples. Remove it for the full
+train/validation run.
+
+For HPC training, copy `data/studio_unisign_v1/` to the same path in the
+repository checkout on the cluster, then submit:
+
+```bash
+sbatch slurm/finetune_studio.sbatch
+```
+
+The job trains on the manifest's train split, selects by validation chrF, and
+evaluates the held-out test split. Override values such as `LR`, `EPOCHS`, or
+`RUN_NAME` with `sbatch --export=ALL,LR=3e-4 slurm/finetune_studio.sbatch`.
+
 ### Linting and formatting
 
 CI runs these on every push to `main` and on pull requests. Run them locally before pushing:

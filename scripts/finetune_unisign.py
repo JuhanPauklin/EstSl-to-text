@@ -1,4 +1,4 @@
-"""Fine-tune or evaluate Uni-Sign (pose-only) on ERR stories, writing Estonian.
+"""Fine-tune or evaluate Uni-Sign (pose-only) on Estonian pose/text examples.
 
 Uses Uni-Sign's model code (models.py) but not its training script, so it needs no
 DeepSpeed, decord or multi-GPU launcher. Differences from upstream fine_tuning.py:
@@ -11,6 +11,12 @@ Train (cluster):
   python scripts/finetune_unisign.py --unisign-dir ~/Uni-Sign \
       --checkpoint ~/Uni-Sign/pretrained_weight/csl_stage1_weight.pth \
       --data-root data/err_estsl_v1 --output-dir outputs/unisign_err
+
+Train on the studio sentence clips:
+  python scripts/finetune_unisign.py --unisign-dir ~/Uni-Sign \
+      --checkpoint ~/Uni-Sign/pretrained_weight/csl_stage1_weight.pth \
+      --dataset studio --data-root data/studio_unisign_v1 \
+      --output-dir outputs/unisign_studio
 
 Evaluate a fine-tuned checkpoint (works on an 8 GB GPU):
   python scripts/finetune_unisign.py --unisign-dir ~/Uni-Sign --eval-only --split test \
@@ -36,6 +42,7 @@ sys.path.insert(0, str(REPO))
 
 from src.err_data import ERRDataset  # noqa: E402
 from src.retrieval import evaluate as text_scores  # noqa: E402
+from src.studio_data import StudioDataset  # noqa: E402
 from src.unisign_pose import PARTS, pad_batch, part_features, sample_frames  # noqa: E402
 
 
@@ -45,9 +52,21 @@ def parse_args():
     io.add_argument("--unisign-dir", required=True, help="Clone of github.com/ZechengLi19/Uni-Sign")
     io.add_argument("--mt5-path", help="Default: <unisign-dir>/pretrained_weight/mt5-base")
     io.add_argument("--checkpoint", help="Uni-Sign .pth or a best.pt/last.pt from this script")
+    io.add_argument(
+        "--dataset",
+        choices=["err", "studio"],
+        default="err",
+        help="Dataset format to load (default: err)",
+    )
     io.add_argument("--data-root", default="data/err_estsl_v1")
-    io.add_argument("--samples", default=str(REPO / "splits/err_v1/samples.jsonl"))
-    io.add_argument("--splits", default=str(REPO / "splits/err_v1/splits.json"))
+    io.add_argument(
+        "--samples",
+        help=(
+            "Sample manifest; defaults to data-root/samples.jsonl for studio or "
+            "the tracked ERR manifest"
+        ),
+    )
+    io.add_argument("--splits", help="ERR split file (ignored for studio data)")
     io.add_argument("--output-dir", required=True)
 
     d = p.add_argument_group("data")
@@ -140,17 +159,22 @@ def parse_args():
 # ----------------------------------------------------------------------------- data
 
 
-class StoryPoses(Dataset):
-    """ERR story/text pairs as Uni-Sign part tensors."""
+class PoseExamples(Dataset):
+    """Pose/text examples as Uni-Sign part tensors."""
 
-    def __init__(self, err, stride, max_frames, train):
-        self.err, self.stride, self.max_frames, self.train = err, stride, max_frames, train
+    def __init__(self, examples, stride, max_frames, train):
+        self.examples, self.stride, self.max_frames, self.train = (
+            examples,
+            stride,
+            max_frames,
+            train,
+        )
 
     def __len__(self):
-        return len(self.err)
+        return len(self.examples)
 
     def __getitem__(self, index):
-        sample = self.err[index]
+        sample = self.examples[index]
         count = len(sample["keypoints"])
         # Training: random phase inside the stride, so each epoch sees different frames.
         offset = random.randrange(self.stride) if self.train and self.stride > 1 else 0
@@ -170,16 +194,24 @@ def collate(batch):
 
 
 def load_split(args, split):
-    err = ERRDataset(args.data_root, split, samples_path=args.samples, splits_path=args.splits)
-    before = len(err.samples)
-    err.samples = [
+    if args.dataset == "studio":
+        examples = StudioDataset(args.data_root, split, samples_path=args.samples)
+    else:
+        examples = ERRDataset(
+            args.data_root,
+            split,
+            samples_path=args.samples or REPO / "splits/err_v1/samples.jsonl",
+            splits_path=args.splits or REPO / "splits/err_v1/splits.json",
+        )
+    before = len(examples.samples)
+    examples.samples = [
         row
-        for row in err.samples
+        for row in examples.samples
         if not (args.drop_closing and row.get("kind") == "closing")
         and row.get("presenter_fraction", 1.0) >= args.min_presenter_fraction
     ]
-    print(f"{split}: {len(err.samples)} pairs ({before - len(err.samples)} filtered out)")
-    return err
+    print(f"{split}: {len(examples.samples)} pairs ({before - len(examples.samples)} filtered out)")
+    return examples
 
 
 # ---------------------------------------------------------------------------- model
@@ -427,7 +459,7 @@ def main():
 
     def loader(split_data, train, batch_size):
         return DataLoader(
-            StoryPoses(split_data, args.stride, args.max_frames, train),
+            PoseExamples(split_data, args.stride, args.max_frames, train),
             batch_size=batch_size,
             shuffle=train,
             num_workers=args.num_workers,
