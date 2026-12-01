@@ -18,10 +18,10 @@ The split is roughly 70/15/15 by distinct text, saved in `splits/manifest.json`.
 
 The 64-frame version did best on validation. Test results:
 
-| Method | chrF | BLEU |
-| --- | ---: | ---: |
-| Retrieval, 64 frames | 19.10 | 2.17 |
-| Most frequent training sentence | 5.82 | 0.00 |
+| Method                          |  chrF | BLEU |
+| ------------------------------- | ----: | ---: |
+| Retrieval, 64 frames            | 19.10 | 2.17 |
+| Most frequent training sentence |  5.82 | 0.00 |
 
 Matching clips by movement scored 19.10 chrF. Randomly swapping those answers between clips scored about 14.00 though, which means that some points come from shared wording between a lot of the answers, even when the answer belongs to the wrong clip.
 
@@ -53,9 +53,9 @@ Model/data links: [Uni-Sign](https://github.com/ZechengLi19/Uni-Sign), [SignCLIP
 
 73 episodes, about 7 hours of footage, 785,408 frames for the coordinates and 593 story/text pairs. Extracted with Uni-Sign's lightweight pose extractor.
 
-The text comes from automatic subtitles. Some clips include cutaways or unrelated hand movements, but manually looking at some of it it, it seems like its atleast 90% accurate. If this shows promising results, I can get more data and clean it up better. Need a beefier GPU though, this took 9 hours of running to get. In total there are about 218 hours (currently only 7 is extracted) of footage we could possibly get 
+The text comes from automatic subtitles. Some clips include cutaways or unrelated hand movements, but manually looking at some of it it, it seems like its atleast 90% accurate. If this shows promising results, I can get more data and clean it up better. Need a beefier GPU though, this took 9 hours of running to get. In total there are about 218 hours (currently only 7 is extracted) of footage we could possibly get
 
-`err_estsl_v1.tar.gz` is [ħere](https://drive.google.com/file/d/1J67zpWnQRaCkfC2aJT1EYX49MlolQByT/view?usp=sharing). Extract it into `data/`, giving `data/err_estsl_v1/`. The fixed split is in `splits/err_v1/`: 410 train / 89 val / 94 test pairs, split by episode and date. 
+`err_estsl_v1.tar.gz` is [ħere](https://drive.google.com/file/d/1J67zpWnQRaCkfC2aJT1EYX49MlolQByT/view?usp=sharing). Extract it into `data/`, giving `data/err_estsl_v1/`. The fixed split is in `splits/err_v1/`: 410 train / 89 val / 94 test pairs, split by episode and date.
 
 ```python
 from src.err_data import ERRDataset
@@ -66,20 +66,31 @@ sample = train[0]  # keypoints, scores, timestamps, text and flags
 
 For Uni-Sign, `make_unisign_dataset(root, "train", upstream=datasets)` uses its own pose preprocessing and batching (`datasets` is Uni-Sign's module). Use pose-only mode: no RGB videos or gloss labels here. The adapter keeps every frame unless we set `stride` or `max_frames`; these stories are much longer than the usual 256-frame input. This still needs wiring into the training script, and no translation model has been trained yet.
 
-
 # Preliminary results
 
-On 7h of ERR footage, extracted with Unisign's Pose Extractor and then training with story level pairs, and also sentence level pairs. To get Sentence level pairs, I used https://github.com/J22Melody/SEA to split the story level paring to subtitle level, and merged subtitles until either ". , ! ?" Altough SEA uses MediaPipe outputs as inputs, small conversion to RTMPose outputs, and using it gave a very similar segmentation compared to MediaPipe on a test episode. 
+On 7h of ERR footage, extracted with Unisign's Pose Extractor and then training with story level pairs, and also sentence level pairs. To get Sentence level pairs, I used https://github.com/J22Melody/SEA to split the story level paring to subtitle level, and merged subtitles until either ". , ! ?" Altough SEA uses MediaPipe outputs as inputs, small conversion to RTMPose outputs, and using it gave a very similar segmentation compared to MediaPipe on a test episode.
 
 The sentence level may have been noisy, since there is no ground truth to check against (and we don't speak sign language), so it is hard to know if the sign sequence really does match up well with the sentence. If we trust results posted in (SEA)[https://github.com/J22Melody/SEA], it should work well enough, however. Also the subtitles are automatically generated from speech, which are not always perfect.
 
-| Experiment | Pose | Blind | Conclusion |
-|---|---|---|---|
-| Overfit, 10 stories | chrF 96.8 | 24.8 | Pipeline works; the model *can* use poses |
-| Overfit, 50 sentences | 39.2 | 19.7 | Also at sentence level |
-| Full, story level (val) | 23.4 | 25.9 | No transfer to unseen stories |
-| Full, sentence level + text cap + stride 1 (test) | 17.93 | 18.15 | No transfer to unseen sentences |
-| Same, mT5 slowed 10× (test) | 9.19 | 18.15 | Forcing reliance on poses hurts |
-| Pose learning rate 10× (overfit 50) | 21.6 | 19.7 | Breaks the pretrained encoder |
+| Experiment                                        | Pose      | Blind | Conclusion                                |
+| ------------------------------------------------- | --------- | ----- | ----------------------------------------- |
+| Overfit, 10 stories                               | chrF 96.8 | 24.8  | Pipeline works; the model _can_ use poses |
+| Overfit, 50 sentences                             | 39.2      | 19.7  | Also at sentence level                    |
+| Full, story level (val)                           | 23.4      | 25.9  | No transfer to unseen stories             |
+| Full, sentence level + text cap + stride 1 (test) | 17.93     | 18.15 | No transfer to unseen sentences           |
+| Same, mT5 slowed 10× (test)                       | 9.19      | 18.15 | Forcing reliance on poses hurts           |
+| Pose learning rate 10× (overfit 50)               | 21.6      | 19.7  | Breaks the pretrained encoder             |
 
-The results are clear, the model can memorize the connection between a pose and a sentence. But 7h of noisy ERR data, even split at the sentence level, is not enough to generalize. A blind model, which isn't given any pose data, does just as well. The predictions were mainly just repeating stock phrases - it learns the ERR news "language", but not the connection to poses. More data is needed or we need to change our approach. 
+The results are clear, the model can memorize the connection between a pose and a sentence. But 7h of noisy ERR data, even split at the sentence level, is not enough to generalize. A blind model, which isn't given any pose data, does just as well. The predictions were mainly just repeating stock phrases - it learns the ERR news "language", but not the connection to poses. More data is needed or we need to change our approach.
+
+# Prelimiary results on studio data
+
+The studio data (original coloured videos) acquired from our project contact, was also ran through Unisign's Pose Extractor, available [here](https://drive.google.com/drive/folders/1obev2cjHpsQ-WG8CJmj7AwW8stlxj9Ln?usp=sharing). Hopes are that it can be considered high quality, ground truth data. 
+
+Training UniSign on it did not yield better results than with ERR data, but actually worse - test chrF of 6.18, BLEU 0.046, which is substantially worse (higher chrF = better) than both the ERR blind and sentence level results. Most predictions include repeating "ja".
+
+TODO
+- Try training again with --fresh-mt5=true
+- Train using data augmentation to gain more samples.
+- Run overfit check
+- Run blind run.
