@@ -123,6 +123,10 @@ sbatch slurm/finetune_studio.sbatch
 The job trains on the manifest's train split, selects by validation chrF, and
 evaluates the held-out test split. Override values such as `LR`, `EPOCHS`, or
 `RUN_NAME` with `sbatch --export=ALL,LR=3e-4 slurm/finetune_studio.sbatch`.
+To try mild temporal speed augmentation on training examples only, submit with
+`sbatch --export=ALL,EXTRA_ARGS=--temporal-speed-augmentation slurm/finetune_studio.sbatch`.
+It resamples each selected training sequence at a random speed from 0.9x to
+1.1x; validation and test sequences remain unchanged.
 
 ### Linting and formatting
 

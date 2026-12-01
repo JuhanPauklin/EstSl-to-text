@@ -40,6 +40,7 @@ from torch.utils.data import DataLoader, Dataset
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+from src.augmentation import temporal_speed_augment  # noqa: E402
 from src.err_data import ERRDataset  # noqa: E402
 from src.retrieval import evaluate as text_scores  # noqa: E402
 from src.studio_data import StudioDataset  # noqa: E402
@@ -73,6 +74,11 @@ def parse_args():
     d.add_argument("--stride", type=int, default=2, help="Keep every n-th frame (25 fps input)")
     d.add_argument("--max-frames", type=int, default=1024, help="Thin evenly above this")
     d.add_argument("--max-target-tokens", type=int, default=256)
+    d.add_argument(
+        "--temporal-speed-augmentation",
+        action="store_true",
+        help="Training only: randomly vary clip speed by 0.9x to 1.1x",
+    )
     d.add_argument("--drop-closing", action="store_true", help="Skip 'closing' segments")
     d.add_argument(
         "--min-presenter-fraction",
@@ -141,7 +147,7 @@ def parse_args():
     g.add_argument(
         "--no-repeat-ngram-size",
         type=int,
-        default=0,
+        default=3,
         help="e.g. 3 blocks 'Ukraina Ukraina Ukraina' loops (0 = off)",
     )
     g.add_argument("--repetition-penalty", type=float, default=1.0)
@@ -162,28 +168,34 @@ def parse_args():
 class PoseExamples(Dataset):
     """Pose/text examples as Uni-Sign part tensors."""
 
-    def __init__(self, examples, stride, max_frames, train):
+    def __init__(self, examples, stride, max_frames, train, temporal_speed=False):
         self.examples, self.stride, self.max_frames, self.train = (
             examples,
             stride,
             max_frames,
             train,
         )
+        self.temporal_speed = temporal_speed
 
     def __len__(self):
         return len(self.examples)
 
     def __getitem__(self, index):
         sample = self.examples[index]
-        count = len(sample["keypoints"])
+        keypoints, scores = sample["keypoints"], sample["scores"]
+        if self.train and self.temporal_speed:
+            keypoints, scores = temporal_speed_augment(
+                keypoints, scores, random.uniform(0.9, 1.1)
+            )
+        count = len(keypoints)
         # Training: random phase inside the stride, so each epoch sees different frames.
         offset = random.randrange(self.stride) if self.train and self.stride > 1 else 0
         idx = sample_frames(count, self.stride, self.max_frames, offset)
-        xy = sample["keypoints"][idx].astype(np.float32)
-        scores = sample["scores"][idx].astype(np.float32)
-        valid = np.isfinite(xy).all(axis=-1) & np.isfinite(scores)
-        xy[~valid], scores[~valid] = 0, 0
-        return sample["metadata"]["id"], part_features(xy, scores), sample["text"]
+        xy = keypoints[idx].astype(np.float32)
+        sampled_scores = scores[idx].astype(np.float32)
+        valid = np.isfinite(xy).all(axis=-1) & np.isfinite(sampled_scores)
+        xy[~valid], sampled_scores[~valid] = 0, 0
+        return sample["metadata"]["id"], part_features(xy, sampled_scores), sample["text"]
 
 
 def collate(batch):
@@ -459,7 +471,13 @@ def main():
 
     def loader(split_data, train, batch_size):
         return DataLoader(
-            PoseExamples(split_data, args.stride, args.max_frames, train),
+            PoseExamples(
+                split_data,
+                args.stride,
+                args.max_frames,
+                train,
+                temporal_speed=args.temporal_speed_augmentation,
+            ),
             batch_size=batch_size,
             shuffle=train,
             num_workers=args.num_workers,
