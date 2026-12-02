@@ -10,21 +10,6 @@ There are 242 clips, about 38 minutes in total, but only 171 distinct texts. Som
 
 The main problem is the amount of different text. There are 755 lemma labels, but about 70% appear in only one distinct text. There are also similar sentence templates, like flight announcements with different reasons for a delay.
 
-## Retrieval baseline
-
-`notebooks/02_retrieval_baseline.ipynb` finds the closest training clip and returns its text. It compares average poses with movement sequences resampled to 32 or 64 frames. No translation model has been trained yet.
-
-The split is roughly 70/15/15 by distinct text, saved in `splits/manifest.json`. Recordings of the same text stay together
-
-The 64-frame version did best on validation. Test results:
-
-| Method                          |  chrF | BLEU |
-| ------------------------------- | ----: | ---: |
-| Retrieval, 64 frames            | 19.10 | 2.17 |
-| Most frequent training sentence |  5.82 | 0.00 |
-
-Matching clips by movement scored 19.10 chrF. Randomly swapping those answers between clips scored about 14.00 though, which means that some points come from shared wording between a lot of the answers, even when the answer belongs to the wrong clip.
-
 ## What to do
 
 First we could try **Uni-Sign**, an existing model that takes body and hand movement coordinates and generates text. It uses **mT5**, a model already trained on written text in many languages, including Estonian, to generate the sentences. The parts are already connected, so we could adapt the existing model using our coordinate sequences and their Estonian translations.
