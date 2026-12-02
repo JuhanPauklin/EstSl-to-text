@@ -68,7 +68,7 @@ For Uni-Sign, `make_unisign_dataset(root, "train", upstream=datasets)` uses its 
 
 # Preliminary results
 
-On 7h of ERR footage, extracted with Unisign's Pose Extractor and then training with story level pairs, and also sentence level pairs. To get Sentence level pairs, I used https://github.com/J22Melody/SEA to split the story level paring to subtitle level, and merged subtitles until either ". , ! ?" Altough SEA uses MediaPipe outputs as inputs, small conversion to RTMPose outputs, and using it gave a very similar segmentation compared to MediaPipe on a test episode.
+On 7h of ERR footage, extracted with Unisign's Pose Extractor and then training with story level pairs, and also sentence level pairs. To get Sentence level pairs, I used https://github.com/J22Melody/SEA to find individual signs and align a run of signs to each sentence. Altough SEA uses MediaPipe outputs as inputs, small conversion to RTMPose outputs, and using it gave a very similar segmentation compared to MediaPipe on a test episode.
 
 The sentence level may have been noisy, since there is no ground truth to check against (and we don't speak sign language), so it is hard to know if the sign sequence really does match up well with the sentence. If we trust results posted in (SEA)[https://github.com/J22Melody/SEA], it should work well enough, however. Also the subtitles are automatically generated from speech, which are not always perfect.
 
