@@ -1,0 +1,13 @@
+# Separate venv in sea/.venv (Python 3.12). Not part of the main project deps.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch
+git+https://github.com/J22Melody/segmentation@7fed2462b1ee7973c0f02586ccdd8cb39a438fc5
+pose-format==0.15.0
+pympi-ling==1.71
+webvtt-py==0.4.6
+numba
+tqdm
+numpy<2
+# only for the MediaPipe comparison (run_holistic.py)
+mediapipe==0.10.20
+opencv-python==4.11.0.86

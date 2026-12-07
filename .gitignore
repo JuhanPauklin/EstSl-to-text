@@ -57,3 +57,17 @@ video/
 err_estsl_*.tar*
 err_estsl_*/
 exports/
+
+# SEA experiment: upstream clone, its venv and all generated poses/segments/alignments
+sea/SEA/
+sea/.venv/
+sea/v2_work/
+sea/poses/
+sea/seg/
+sea/aligned/
+sea/subs/
+sea/subs_gt_none/
+sea/video/
+sea/frames/
+sea/ids.txt
+sea/logs_*.txt
