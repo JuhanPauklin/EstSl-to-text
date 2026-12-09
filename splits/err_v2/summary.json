@@ -1,0 +1,42 @@
+{
+  "release": "err_estsl_v2",
+  "based_on": "err_estsl_v1",
+  "episodes": 73,
+  "sentences": 1806,
+  "sentences_without_final_punctuation": 12,
+  "flagged_sentences": 115,
+  "aligned_hours": 5.228898611111111,
+  "median_sentence_s": 9.160000000000004,
+  "split_counts": {
+    "train": 1254,
+    "val": 272,
+    "test": 280
+  },
+  "sea": {
+    "repo": "https://github.com/J22Melody/SEA",
+    "segmenter": "model_E4s-1.pth",
+    "align_args": [
+      "--dp_duration_penalty_weight",
+      "1",
+      "--dp_gap_penalty_weight",
+      "5",
+      "--dp_max_gap",
+      "10",
+      "--dp_window_size",
+      "50",
+      "--sign-b-threshold",
+      "30",
+      "--sign-o-threshold",
+      "50",
+      "--pr_subs_delta_bias_start",
+      "2.6",
+      "--pr_subs_delta_bias_end",
+      "2.1",
+      "--similarity_measure",
+      "none"
+    ],
+    "post_subs_delta_bias_end": 1.0,
+    "alignment_unit": "one SEA run per v1 story, SIGN segments restricted to the story window",
+    "pose": "v1 RTMPose converted to MediaPipe Holistic layout, z=0, hand masked if mean score < 0.35, non-presenter frames blanked (presenter gate)"
+  }
+}
